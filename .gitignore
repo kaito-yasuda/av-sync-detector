@@ -1,11 +1,23 @@
+# Claude Code のローカル設定
+.claude/
+
+# Python
 __pycache__/
+*.pyc
 *.py[cod]
 *.egg-info/
 build/
 dist/
 .venv/
 .pytest_cache/
+
+# generate-sample の出力先 (既定: sample/)
 sample/
+
+# 生成・実素材のメディアファイル
 *.wav
 *.mp4
+
+# ただし README に掲載している図版は追跡する
+!docs/
 !docs/*.png
