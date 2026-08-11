@@ -1,11 +1,5 @@
 {
   "permissions": {
-    "defaultMode": "acceptEdits",
-    "allow": [
-      "Bash(python:*)", "Bash(python3:*)", "Bash(pytest:*)",
-      "Bash(pip install:*)", "Bash(ffmpeg:*)", "Bash(ffprobe:*)",
-      "Bash(git add:*)", "Bash(git commit:*)", "Bash(ls:*)", "Bash(mkdir:*)"
-    ],
-    "deny": ["Bash(sudo:*)", "Bash(rm -rf:*)"]
+    "defaultMode": "auto"
   }
 }
