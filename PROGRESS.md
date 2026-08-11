@@ -93,12 +93,28 @@
 
 ## 2026-08-11 フェーズ5：クリーンな作業ディレクトリからの再現確認
 
-**コミット**: `Verify clean-room reproduction`
+**コミット**: `Record clean-room reproduction results`
 
-- リポジトリを別ディレクトリへ clone し、新しい venv を作って README の手順どおりに実行
-- 確認項目：`pip install -e ".[dev]"` → `avsync --version` → `pytest -q` → デモ3コマンド
+プロジェクト外の別ディレクトリへ clone し、新しい venv を作って README の手順どおりに実行した。
 
-結果は下記「完了条件の達成状況」を参照。
+| 確認項目 | 結果 |
+|---|---|
+| `python -m venv .venv` → `pip install -e ".[dev]"` | ✅ 成功（追加手順は不要） |
+| `avsync --version` | ✅ `avsync 0.1.0` |
+| `pytest -q` | ✅ **63 passed**（ffmpeg なしでも通ることを確認済み） |
+| `avsync generate-sample` | ✅ WAV 2本＋MP4 2本＋`sample_info.json`、真値 +120.000 ms |
+| `avsync detect`（WAV） | ✅ +119.9 ms / CRITICAL（README 6.2 と一致） |
+| `avsync detect`（MP4、fps 自動取得） | ✅ +120.0 ms、`from ffprobe (sample_a.mp4)`（README 6.3 と一致） |
+| `avsync visualize` | ✅ **生成 PNG がコミット済みの画像とバイト単位で一致**（`git status` に差分なし） |
+| `python -m avsync ...` | ✅ 動作（`avsync` コマンドの代替として README に記載） |
+| `python tools/benchmark.py` | ✅ README 7章の数値を完全に再現 |
+
+**ffmpeg がない環境の挙動も確認**（PATH から ffmpeg を外して実行）
+
+- `detect` に MP4 を渡した場合 → 分かりやすい日本語＋英語のメッセージを表示し終了コード 2。スタックトレースは出ない
+- `generate-sample` → `note: ffmpeg が見つからないため、WAV のみを生成します。` と表示して WAV のみ生成（正常終了）
+
+補足：`sample/` と生成物（`*.wav` / `*.mp4`）は `.gitignore` 済みで、リポジトリには入らない。
 
 ---
 

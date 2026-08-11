@@ -239,7 +239,7 @@ FFT ベースの相互相関なら同じ探索を O(N log N) で行え、正規�
 ## 4. インストール
 
 ```powershell
-git clone <このリポジトリ>
+git clone <このリポジトリの URL>
 cd onseidoukizure
 
 python -m venv .venv
